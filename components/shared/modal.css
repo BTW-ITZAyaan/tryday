@@ -1,0 +1,10 @@
+.cm { margin: auto; width: min(30rem, calc(100vw - 2rem)); padding: 0; border: 1px solid var(--line-strong); border-radius: var(--radius-lg); background: var(--bg-card); color: var(--ink); }
+.cm::backdrop { background: rgba(0, 0, 0, 0.7); }
+.cm[open] { animation: cm-in 220ms var(--ease-out); }
+@keyframes cm-in { from { opacity: 0; transform: translateY(12px) scale(0.97); } }
+.cm-body { position: relative; padding: 1.75rem; display: grid; gap: 0.85rem; }
+.cm-body h3 { margin: 0; font-family: var(--display); font-size: 1.75rem; }
+.cm-body p { margin: 0; color: var(--ink-soft); }
+.cm-cat { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+.cm-task { padding: 0.8rem 1rem; background: var(--glass); border-radius: var(--radius-sm); }
+.cm-close { position: absolute; top: 0.9rem; right: 0.9rem; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border: 0; border-radius: 50%; background: var(--glass-strong); color: var(--ink); cursor: pointer; }

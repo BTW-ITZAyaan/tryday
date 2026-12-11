@@ -1,0 +1,23 @@
+.sr-room { position: relative; height: calc(100vh - 4.2rem); height: calc(100svh - 4.2rem); min-height: 32rem; scroll-margin-top: 4.2rem; overflow: hidden; }
+.sr-view { position: absolute; inset: 0; user-select: none; }
+.sr-skip { position: absolute; top: 1rem; right: var(--gutter); display: flex; align-items: center; gap: 0.4rem; padding: 0.6rem 1rem; border-radius: 99px; background: rgba(10, 10, 10, 0.85); color: var(--ink); font-size: 0.9rem; }
+.sr-panel { position: absolute; background: #0c0d12; border: 1px solid var(--line-strong); border-radius: var(--radius-lg); animation: sr-in 300ms var(--ease-out) both; }
+@keyframes sr-in { from { opacity: 0; translate: 0 14px; } }
+.sr-enter { left: 50%; bottom: 8%; translate: -50% 0; width: min(30rem, calc(100% - 2rem)); padding: 1.5rem; text-align: center; animation-name: sr-fade; }
+@keyframes sr-fade { from { opacity: 0; } }
+.sr-enter h2 { margin: 0 0 0.5rem; font-family: var(--display); font-size: clamp(1.4rem, 3vw, 2rem); }
+.sr-enter p { margin: 0 0 1rem; color: var(--ink-soft); }
+.sr-walk { left: 50%; bottom: 1.25rem; translate: -50% 0; width: min(32rem, calc(100% - 2rem)); display: flex; align-items: center; gap: 0.9rem; padding: 0.75rem; animation-name: sr-fade; }
+.sr-walk label { flex: 1; display: grid; gap: 0.4rem; text-align: center; font-size: 0.8rem; color: var(--ink-soft); }
+.sr-walk input { width: 100%; accent-color: var(--accent); }
+.sr-walk button { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--glass); color: var(--ink); cursor: pointer; }
+.sr-detail { right: var(--gutter); top: 50%; translate: 0 -50%; width: min(24rem, 38vw); padding: 1.5rem; display: grid; gap: 0.75rem; }
+.sr-detail h3 { margin: 0; font-family: var(--display); font-size: 1.8rem; }
+.sr-detail p { margin: 0; color: var(--ink-soft); }
+.sr-detail .sr-cat { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; }
+@media (max-width: 700px) {
+  .sr-detail { left: 0.75rem; right: 0.75rem; top: auto; bottom: 0.75rem; width: auto; translate: none; gap: 0.5rem; padding: 1rem; font-size: 0.9rem; }
+}
+.sr-keys { position: absolute; left: 1rem; top: 1rem; margin: 0; padding: 0; list-style: none; }
+.sr-keys button { position: absolute; opacity: 0; pointer-events: none; white-space: nowrap; }
+.sr-keys button:focus-visible { opacity: 1; padding: 0.5rem 0.9rem; border-radius: 8px; border: 2px solid var(--accent); background: #0c0d12; color: #fff; }
