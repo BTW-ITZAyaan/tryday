@@ -6,6 +6,7 @@ import WaitlistForm from "../components/WaitlistForm";
 import ShowroomSection from "../components/showroom/ShowroomSection";
 import CollageSection from "../components/collage/CollageSection";
 import GallerySection from "../components/gallery/GallerySection";
+import UserAuthNav from "../components/UserAuthNav";
 
 const HEADLINE = ["Try", "the", "job", "before", "you", "choose", "the", "career."];
 
@@ -88,13 +89,11 @@ export default function Home() {
             </span>
             Tryday
           </a>
-          <nav aria-label="Main">
+          <nav aria-label="Main" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
             <a href="#how">How it works</a>
             <a href="#fields">Fields</a>
             <a href="#companies">For companies</a>
-            <a className="btn btn-primary btn-sm magnetic" href="#join">
-              Join the waitlist
-            </a>
+            <UserAuthNav />
           </nav>
         </div>
       </header>
