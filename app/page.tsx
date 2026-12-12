@@ -288,7 +288,7 @@ export default function Home() {
             </ul>
             <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginTop: '1.5rem' }}>
               <a className="btn btn-outline magnetic" href="/employers/new">
-                Post a Full Trial
+                Post a Company Trial →
               </a>
               <a className="btn btn-primary magnetic" href="/partners">
                 Join Partner Pilot (Free)
