@@ -39,22 +39,36 @@ export default function DynamicTrialPage() {
     }, 800);
   };
 
-  const handleFinalSubmit = () => {
+  const handleFinalSubmit = async () => {
     setEvaluating(true);
     setFeedback("");
 
-    setTimeout(() => {
-      setEvaluating(false);
-      const hasTwistKeywords = task.evaluationCriteria.twistKeywords.some((kw) =>
-        content.toLowerCase().includes(kw.toLowerCase()) || notes.toLowerCase().includes(kw.toLowerCase())
-      );
+    const hasTwistKeywords = task.evaluationCriteria.twistKeywords.some((kw) =>
+      content.toLowerCase().includes(kw.toLowerCase()) || notes.toLowerCase().includes(kw.toLowerCase())
+    );
 
-      if (hasTwistKeywords) {
-        setStep("done");
-      } else {
-        setFeedback("Almost there! The manager noted that your solution doesn't fully account for the updated requirements (see manager update above).");
+    if (hasTwistKeywords) {
+      try {
+        await fetch("/api/submit-trial", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            taskId: task.id,
+            content,
+            notes,
+            score: task.evaluationCriteria.passScore,
+            status: "approved",
+          }),
+        });
+      } catch (e) {
+        console.error("Failed to persist submission:", e);
       }
-    }, 800);
+      setEvaluating(false);
+      setStep("done");
+    } else {
+      setEvaluating(false);
+      setFeedback("Almost there! The manager noted that your solution doesn't fully account for the updated requirements (see manager update above).");
+    }
   };
 
   return (
