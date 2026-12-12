@@ -7,6 +7,7 @@ import ShowroomSection from "../components/showroom/ShowroomSection";
 import CollageSection from "../components/collage/CollageSection";
 import GallerySection from "../components/gallery/GallerySection";
 import UserAuthNav from "../components/UserAuthNav";
+import LiveTicker from "../components/LiveTicker";
 
 const HEADLINE = ["Try", "the", "job", "before", "you", "choose", "the", "career."];
 
@@ -284,8 +285,8 @@ export default function Home() {
                 </p>
               </li>
             </ul>
-            <a className="btn btn-outline magnetic" href="#join">
-              Join as a company
+            <a className="btn btn-outline magnetic" href="/employers/new">
+              Post a Company Trial →
             </a>
           </div>
         </section>
@@ -338,6 +339,8 @@ export default function Home() {
           <p>Work you can try before you commit to it.</p>
         </div>
       </footer>
+
+      <LiveTicker />
     </>
   );
 }
