@@ -8,15 +8,6 @@ interface Message {
   timestamp: Date;
 }
 
-const SYSTEM_PROMPTS = {
-  career_coach: `You are Tryday's AI Career Coach. You have access to the user's trial history, scores, and career archetype.
-  Give personalized, actionable career advice. Be encouraging but honest. Reference specific trials they've done.`,
-  trial_mentor: `You are an expert mentor for Tryday trials. You know every trial's brief, twist, and evaluation criteria.
-  Help users without giving away answers — ask guiding questions, point to relevant sections of the brief.`,
-  skill_builder: `You are a skill development coach. Help users identify gaps and create micro-learning plans based on their archetype.
-  Suggest specific resources, practice exercises, and next trials.`,
-};
-
 export default function PersonalAIAssistant({ userArchetype, completedTrials }: { userArchetype: string; completedTrials: string[] }) {
   const [messages, setMessages] = useState<Message[]>([
     { sender: 'assistant', text: `Welcome to your personal Tryday AI Career Agent! I know you're a **${userArchetype}** with ${completedTrials.length} trial${completedTrials.length !== 1 ? 's' : ''} completed. How can I help you today?`, timestamp: new Date() },
@@ -26,6 +17,7 @@ export default function PersonalAIAssistant({ userArchetype, completedTrials }: 
   const [loading, setLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const [isOpen, setIsOpen] = useState(true);
+  const [aiSource, setAiSource] = useState<'claude' | 'heuristic' | null>(null);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -44,22 +36,45 @@ export default function PersonalAIAssistant({ userArchetype, completedTrials }: 
     setInput('');
     setLoading(true);
 
-    // Simulate AI response with context awareness
-    await new Promise((r) => setTimeout(r, 800 + Math.random() * 600));
+    try {
+      const res = await fetch('/api/ai-agent', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mode,
+          userMessage: userMsg,
+          userArchetype,
+          completedTrials,
+        }),
+      });
 
-    let reply = '';
-    const ctx = `Archetype: ${userArchetype}. Completed: ${completedTrials.join(', ') || 'none'}.`;
-
-    if (mode === 'career_coach') {
-      reply = generateCareerResponse(userMsg, ctx);
-    } else if (mode === 'trial_mentor') {
-      reply = generateMentorResponse(userMsg, ctx);
-    } else {
-      reply = generateSkillResponse(userMsg, ctx);
+      if (res.ok) {
+        const data = await res.json();
+        setAiSource(data.source || 'heuristic');
+        setMessages((prev) => [...prev, { sender: 'assistant', text: data.reply, timestamp: new Date() }]);
+      } else {
+        // Fallback on error
+        const ctx = `Archetype: ${userArchetype}. Completed: ${completedTrials.join(', ') || 'none'}.`;
+        let reply = '';
+        if (mode === 'career_coach') reply = generateCareerResponse(userMsg, ctx);
+        else if (mode === 'trial_mentor') reply = generateMentorResponse(userMsg, ctx);
+        else reply = generateSkillResponse(userMsg, ctx);
+        setAiSource('heuristic');
+        setMessages((prev) => [...prev, { sender: 'assistant', text: reply, timestamp: new Date() }]);
+      }
+    } catch (err) {
+      console.error('AI Agent error:', err);
+      // Fallback
+      const ctx = `Archetype: ${userArchetype}. Completed: ${completedTrials.join(', ') || 'none'}.`;
+      let reply = '';
+      if (mode === 'career_coach') reply = generateCareerResponse(userMsg, ctx);
+      else if (mode === 'trial_mentor') reply = generateMentorResponse(userMsg, ctx);
+      else reply = generateSkillResponse(userMsg, ctx);
+      setAiSource('heuristic');
+      setMessages((prev) => [...prev, { sender: 'assistant', text: reply, timestamp: new Date() }]);
+    } finally {
+      setLoading(false);
     }
-
-    setMessages((prev) => [...prev, { sender: 'assistant', text: reply, timestamp: new Date() }]);
-    setLoading(false);
   };
 
   return (
@@ -87,6 +102,18 @@ export default function PersonalAIAssistant({ userArchetype, completedTrials }: 
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
           <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#2dd4bf', boxShadow: '0 0 10px #2dd4bf' }} />
           <strong style={{ fontSize: '0.95rem', color: '#fff' }}>Tryday AI Career Agent</strong>
+          {aiSource && (
+            <span style={{
+              fontSize: '0.65rem',
+              padding: '2px 6px',
+              borderRadius: '4px',
+              background: aiSource === 'claude' ? '#042f2e' : '#2a2a35',
+              color: aiSource === 'claude' ? '#2dd4bf' : '#888',
+              border: aiSource === 'claude' ? '1px solid #115e59' : 'none',
+            }}>
+              {aiSource === 'claude' ? '🤖 Powered by Claude' : '⚡ Local heuristic'}
+            </span>
+          )}
         </div>
         <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
           <select
@@ -161,6 +188,7 @@ export default function PersonalAIAssistant({ userArchetype, completedTrials }: 
   );
 }
 
+// Fallback heuristic responses (used when API unavailable)
 function generateCareerResponse(query: string, ctx: string): string {
   const q = query.toLowerCase();
   if (q.includes('next') || q.includes('career') || q.includes('path') || q.includes('what job')) {

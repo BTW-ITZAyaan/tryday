@@ -94,6 +94,7 @@ export default function Home() {
             <a href="#how">How it works</a>
             <a href="#fields">Fields</a>
             <a href="#companies">For companies</a>
+            <a href="/partners" style={{ background: '#2dd4bf', color: '#000', padding: '0.5rem 1rem', borderRadius: '6px', textDecoration: 'none', fontWeight: 'bold', fontSize: '0.85rem' }}>Partner Portal</a>
             <UserAuthNav />
           </nav>
         </div>
@@ -285,9 +286,14 @@ export default function Home() {
                 </p>
               </li>
             </ul>
-            <a className="btn btn-outline magnetic" href="/employers/new">
-              Post a Company Trial →
-            </a>
+            <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginTop: '1.5rem' }}>
+              <a className="btn btn-outline magnetic" href="/employers/new">
+                Post a Full Trial
+              </a>
+              <a className="btn btn-primary magnetic" href="/partners">
+                Join Partner Pilot (Free)
+              </a>
+            </div>
           </div>
         </section>
 
