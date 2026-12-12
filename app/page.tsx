@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import Link from "next/link";
 import Effects from "../components/Effects";
 import TrialCard from "../components/TrialCard";
 import WaitlistForm from "../components/WaitlistForm";
@@ -15,14 +16,17 @@ const LAUNCH_FIELDS = [
   {
     name: "Finance",
     task: "Find the billing mistake in a supplier invoice, then reconcile a small budget.",
+    link: "/trial/finance-reconcile-invoice"
   },
   {
     name: "Marketing",
     task: "Read a product brief and write the first campaign idea for a real audience.",
+    link: "/trial/marketing-budget-reallocation"
   },
   {
     name: "Coding",
     task: "Fix a bug in a small program and explain what was wrong.",
+    link: "/trial/coding-checkout-bug"
   },
 ];
 
@@ -209,8 +213,10 @@ export default function Home() {
               <ul className="field-list">
                 {LAUNCH_FIELDS.map((f, i) => (
                   <li key={f.name} className="glow-card" data-reveal style={d(i * 100)}>
-                    <h3>{f.name}</h3>
-                    <p>{f.task}</p>
+                    <Link href={f.link} style={{ textDecoration: 'none', color: 'inherit' }}>
+                      <h3>{f.name}</h3>
+                      <p>{f.task}</p>
+                    </Link>
                   </li>
                 ))}
               </ul>
